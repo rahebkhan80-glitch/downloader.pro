@@ -1,0 +1,22 @@
+name: Build Windows EXE
+on: [push]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          pip install pyinstaller customtkinter yt-dlp bgutil-ytdlp-pot-provider
+      - name: Build EXE
+        run: |
+          pyinstaller --noconsole --onefile --name YouTubeDownloader --collect-all yt_dlp --collect-all bgutil_ytdlp_pot_provider downloader.py
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: YouTubeDownloader-Windows
+          path: dist/YouTubeDownloader.exe
