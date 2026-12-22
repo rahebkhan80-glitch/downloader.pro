@@ -1,4 +1,3 @@
-```python
 from __future__ import annotations
 
 import json
@@ -20,9 +19,9 @@ from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 import customtkinter as ctk
 import yt_dlp
 
+# Constants
 APP_NAME = "YouTube Downloader"
 DEFAULT_DOWNLOAD_DIR = "I:\\YouTube Downloads"
-
 FORMAT_PLACEHOLDER = "Fetch formats to see available options"
 MP3_LABEL = "MP3 Audio Only (192kbps)"
 PLAYLIST_MODE_SINGLE = "Download Single Video"
@@ -36,16 +35,7 @@ PLAYLIST_FORMAT_SPECS = (
 PLAYLIST_MP3_LABEL = "MP3 Audio Only (192kbps)"
 
 YOUTUBE_PLAYER_CLIENTS = ["android_vr", "ios", "web"]
-
 AUDIO_SELECTOR = "bestaudio/best"
-PLAYLIST_VIDEO_SELECTOR = (
-    "bestvideo[ext=mp4]+bestaudio[ext=m4a]/"
-    "best[ext=mp4]/"
-    "bestvideo[ext=mp4]+bestaudio/"
-    "bestvideo+bestaudio/"
-    "best"
-)
-
 FFMPEG_HELP = (
     "FFmpeg was not found.\n\n"
     "FFmpeg is required to merge video + audio into MP4 and to convert audio to MP3.\n\n"
@@ -54,7 +44,7 @@ FFMPEG_HELP = (
     "it, then restart the app."
 )
 
-# Colors and fonts
+# Colors
 BG = "#0b0d12"
 CARD = "#141821"
 CARD_BORDER = "#252c3b"
@@ -75,10 +65,11 @@ TRACK = "#252c3b"
 FONT_FAMILY = "Segoe UI"
 _ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 
+# Data models
 @dataclass(frozen=True)
 class FormatChoice:
     label: str
-    kind: str  # "video", "audio", "playlist_video", "playlist_audio"
+    kind: str
     format_selector: str
 
     @property
@@ -103,6 +94,7 @@ class FetchResult:
     choices: tuple[FormatChoice, ...]
     items: tuple[PlaylistItem, ...] = ()
 
+# Helper functions
 def ensure_default_download_dir() -> str:
     try:
         os.makedirs("I:\\YouTube Downloads", exist_ok=True)
@@ -230,4 +222,10 @@ def _ext(formats_item: dict[str, Any]) -> str:
 
 def _has_video(formats_item: dict[str, Any]) -> bool:
     vcodec = formats_item.get("vcodec")
-    return bool(vcodec) and str(vcodec).lower() != "
+    return bool(vcodec) and str(vcodec).lower() != "none"
+
+def _has_audio(formats_item: dict[str, Any]) -> bool:
+    acodec = formats_item.get("acodec")
+    return bool(acodec) and str(acodec).lower() != "none"
+
+def _
